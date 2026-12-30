@@ -3,16 +3,7 @@
 ## Tickets
 
 Tickets are in Linear, team OPT, project "Tool hire". Not GitHub issues.
-
-## Claiming
-
-Before you start on a ticket, claim it:
-
-    scripts/claim.sh OPT-12
-
-This adds your name to `docs/WHO-IS-ON-WHAT.md`. If somebody else is already on
-the ticket the script says so and stops: talk to them first. Change your row to
-`done` when the work is merged.
+Claim a ticket by assigning it to yourself in Linear and setting it to In Progress.
 
 ## Branches and commits
 
@@ -30,3 +21,17 @@ Do not touch `src/legacy-pricing.js` without asking Priya first. The counter's
 printed price sheet and the monthly reconciliation both depend on how it rounds.
 
 Money is in pence everywhere. Dates are `YYYY-MM-DD` strings.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in Linear, team OPT, project "Tool hire", using the Linear tools; code, pull requests and CI are on GitHub. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The default five triage labels, unchanged. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
