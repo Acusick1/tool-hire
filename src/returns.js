@@ -19,7 +19,7 @@ export function returnTool(desk, ref, returnedOn) {
     charge: booking.charge,
     lateDays,
     lateFee,
-    refund: booking.deposit - lateFee,
+    refund: Math.max(0, booking.deposit - lateFee),
   };
 }
 
