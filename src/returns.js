@@ -1,4 +1,5 @@
 import { findBooking } from './bookings.js';
+import { toolByCode } from './catalogue.js';
 import { daysBetween } from './dates.js';
 
 export function returnTool(desk, ref, returnedOn) {
@@ -8,11 +9,17 @@ export function returnTool(desk, ref, returnedOn) {
     throw new Error('Cannot return a tool before it was collected');
   }
 
+  // One full day rate for each day past the due date, kept from the deposit.
+  const lateDays = Math.max(0, daysBetween(booking.due, returnedOn));
+  const lateFee = lateDays * toolByCode(booking.tool).dayRate;
+
   booking.returnedOn = returnedOn;
   return {
     ref,
     charge: booking.charge,
-    refund: booking.deposit,
+    lateDays,
+    lateFee,
+    refund: booking.deposit - lateFee,
   };
 }
 

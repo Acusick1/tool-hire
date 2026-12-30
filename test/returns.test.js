@@ -31,3 +31,14 @@ test('given a tool still out, when its due date has passed, then it is listed as
 
   assert.deepEqual(late.map((b) => b.ref), [101]);
 });
+
+test('given a mixer due back on the 5th, when it comes back on the 7th, then two day rates come off the deposit', () => {
+  // given
+  const desk = deskWithMixer();
+  // when
+  const receipt = returnTool(desk, 101, '2027-01-07');
+  // then
+  assert.equal(receipt.lateDays, 2);
+  assert.equal(receipt.lateFee, 4400);
+  assert.equal(receipt.refund, 1600);
+});
