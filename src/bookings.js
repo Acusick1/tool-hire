@@ -29,6 +29,7 @@ export function book(desk, { tool, customer, from, due }) {
     from,
     due,
     charge: hireCharge(item.dayRate, days),
+    dayRate: item.dayRate,
     deposit: item.deposit,
     returnedOn: null,
   };

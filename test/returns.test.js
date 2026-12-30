@@ -14,6 +14,7 @@ test('given a hire, when the tool comes back on time, then the whole deposit is 
 
   const receipt = returnTool(desk, 101, '2027-01-05');
 
+  assert.equal(receipt.lateDays, 0);
   assert.equal(receipt.lateFee, 0);
   assert.equal(receipt.refund, 6000);
 });
