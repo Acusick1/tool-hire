@@ -6,11 +6,15 @@ export function createDesk() {
   return { bookings: [], nextRef: 101 };
 }
 
+/** Still holding its tool: neither returned nor cancelled. */
+export function isOpen(booking) {
+  return !booking.returnedOn && !booking.cancelledOn;
+}
+
 // `from` is the collection day and `due` the day it has to be back.
 function outOn(desk, code, from, due) {
   return desk.bookings.filter(
-    (b) =>
-      b.tool === code && !b.returnedOn && !b.cancelledOn && b.from < due && from < b.due,
+    (b) => b.tool === code && isOpen(b) && b.from < due && from < b.due,
   ).length;
 }
 

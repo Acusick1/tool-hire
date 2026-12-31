@@ -1,4 +1,5 @@
 import { toolByCode } from './catalogue.js';
+import { isOpen } from './bookings.js';
 import { overdue } from './returns.js';
 import { daysBetween } from './dates.js';
 import { pounds } from './money.js';
@@ -16,7 +17,7 @@ export function collectionSlip(booking) {
 
 /** What the desk prints first thing: going out, due back, and still missing. */
 export function daySheet(desk, today) {
-  const open = desk.bookings.filter((b) => !b.returnedOn && !b.cancelledOn);
+  const open = desk.bookings.filter(isOpen);
   const line = (b) => `  ${b.ref}  ${toolByCode(b.tool).name}  (${b.customer})`;
   const section = (title, list) => [title, ...(list.length ? list.map(line) : ['  none'])];
 

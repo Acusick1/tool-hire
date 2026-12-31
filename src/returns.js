@@ -1,4 +1,4 @@
-import { findBooking } from './bookings.js';
+import { findBooking, isOpen } from './bookings.js';
 import { daysBetween } from './dates.js';
 
 export function returnTool(desk, ref, returnedOn) {
@@ -24,9 +24,7 @@ export function returnTool(desk, ref, returnedOn) {
 }
 
 export function overdue(desk, today) {
-  return desk.bookings.filter(
-    (b) => !b.returnedOn && !b.cancelledOn && daysLate(b, today) > 0,
-  );
+  return desk.bookings.filter((b) => isOpen(b) && daysLate(b, today) > 0);
 }
 
 /** Days past the due date on `day`. Back on the due date is not late. */

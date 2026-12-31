@@ -28,13 +28,13 @@ test('given a tower collected on the 4th, when it is cancelled on the 4th, then 
   assert.equal(receipt.fee, 4500);
 });
 
-test('given the only tower is booked, when that booking is cancelled, then the tower can be booked for the same dates', () => {
+test('given the only tower was booked and then cancelled, when it is booked for the same dates, then it is accepted', () => {
   // given
   const desk = deskWithTower();
-  // when
   cancel(desk, 101, '2027-01-02');
-  // then
+  // when
   const booking = book(desk, { tool: 'tower', customer: 'P. Okafor', from: '2027-01-04', due: '2027-01-07' });
+  // then
   assert.equal(booking.ref, 102);
 });
 
