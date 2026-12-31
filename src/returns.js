@@ -27,6 +27,6 @@ export function overdue(desk, today) {
 }
 
 /** Days past the due date on `day`. Back on the due date is not late. */
-function daysLate(booking, day) {
+export function daysLate(booking, day) {
   return Math.max(0, daysBetween(booking.due, day));
 }

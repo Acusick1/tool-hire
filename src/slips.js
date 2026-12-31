@@ -1,5 +1,5 @@
 import { toolByCode } from './catalogue.js';
-import { overdue } from './returns.js';
+import { overdue, daysLate } from './returns.js';
 import { daysBetween } from './dates.js';
 import { pounds } from './money.js';
 
@@ -18,12 +18,16 @@ export function collectionSlip(booking) {
 export function daySheet(desk, today) {
   const open = desk.bookings.filter((b) => !b.returnedOn);
   const line = (b) => `  ${b.ref}  ${toolByCode(b.tool).name}  (${b.customer})`;
-  const section = (title, list) => [title, ...(list.length ? list.map(line) : ['  none'])];
+  const lateLine = (b) => {
+    const days = daysLate(b, today);
+    return `${line(b)}  (${days} ${days === 1 ? 'day' : 'days'} late)`;
+  };
+  const section = (title, list, show = line) => [title, ...(list.length ? list.map(show) : ['  none'])];
 
   return [
     `Day sheet ${today}`,
     ...section('Going out', open.filter((b) => b.from === today)),
     ...section('Due back', open.filter((b) => daysBetween(b.due, today) === 0)),
-    ...section('Overdue', overdue(desk, today)),
+    ...section('Overdue', overdue(desk, today), lateLine),
   ].join('\n');
 }
