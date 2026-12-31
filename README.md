@@ -19,3 +19,7 @@ Read `AGENTS.md` before picking anything up.
 ## Tests
 
     npm test
+
+To run one test file, pass it to `node --test`:
+
+    node --test test/bookings.test.js
