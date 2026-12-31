@@ -11,6 +11,9 @@ export function collectionSlip(booking) {
     `${booking.customer}: ${tool.name}`,
     `Collected ${booking.from}, back by ${booking.due}`,
     `Hire ${pounds(booking.charge)}, deposit ${pounds(booking.deposit)}`,
+    `Paid today ${pounds(booking.charge + booking.deposit)}`,
+    'Deposit refunded when the tool comes back, less any late fee',
+    `Late fee ${pounds(booking.dayRate)} for each day after ${booking.due}`,
   ].join('\n');
 }
 
