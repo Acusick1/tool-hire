@@ -1,4 +1,4 @@
-import { TOOLS, toolByCode } from './catalogue.js';
+import { TOOLS } from './catalogue.js';
 import { hireCharge } from './legacy-pricing.js';
 import { pounds } from './money.js';
 
@@ -9,9 +9,15 @@ if (command === 'list') {
     console.log(`${tool.code.padEnd(8)} ${tool.name.padEnd(18)} ${pounds(tool.dayRate)}/day  x${tool.stock}`);
   }
 } else if (command === 'quote' && Number(days) >= 1) {
-  const tool = toolByCode(code);
-  console.log(`Hire:    ${pounds(hireCharge(tool.dayRate, Number(days)))}`);
-  console.log(`Deposit: ${pounds(tool.deposit)}`);
+  const tool = TOOLS.find((t) => t.code === code);
+  if (tool) {
+    console.log(`Hire:    ${pounds(hireCharge(tool.dayRate, Number(days)))}`);
+    console.log(`Deposit: ${pounds(tool.deposit)}`);
+  } else {
+    console.error(`Unknown tool: ${code}`);
+    console.error(`Tools: ${TOOLS.map((t) => t.code).join(', ')}`);
+    process.exitCode = 1;
+  }
 } else {
   console.error('usage: list | quote <tool> <days>');
   process.exitCode = 2;
