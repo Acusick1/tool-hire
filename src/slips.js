@@ -13,7 +13,7 @@ export function collectionSlip(booking) {
     `Hire ${pounds(booking.charge)}, deposit ${pounds(booking.deposit)}`,
     `Paid today ${pounds(booking.charge + booking.deposit)}`,
     'Deposit refunded when the tool comes back, less any late fee',
-    `Late fee ${pounds(booking.dayRate)} for each day after ${booking.due}`,
+    `Late fee ${pounds(booking.dayRate)} for each day after ${booking.due}, up to the ${pounds(booking.deposit)} deposit`,
   ].join('\n');
 }
 

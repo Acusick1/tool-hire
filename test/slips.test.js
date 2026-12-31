@@ -38,10 +38,10 @@ test('given a booking, when the slip is printed, then it says the deposit is ref
   assert.match(slip, /Deposit refunded when the tool comes back, less any late fee/);
 });
 
-test('given a booking, when the slip is printed, then it shows the late fee for each day past the due date', () => {
+test('given a booking, when the slip is printed, then it shows the late fee for each day past the due date, up to the deposit', () => {
   const booking = book(createDesk(), hire);
 
   const slip = collectionSlip(booking);
 
-  assert.match(slip, /Late fee £31\.00 for each day after 2027-01-06/);
+  assert.match(slip, /Late fee £31\.00 for each day after 2027-01-06, up to the £80\.00 deposit/);
 });
