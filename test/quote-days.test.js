@@ -28,12 +28,12 @@ test('given a whole number of days, when it is quoted, then the hire and deposit
   assert.equal(result.status, 0);
 });
 
-test('given less than one day, when it is quoted, then the quote is refused and the command fails', () => {
-  const days = '0.5';
+test('given less than one day, when it is quoted, then the quote is refused, showing the days as typed, and the command fails', () => {
+  const days = '0.50';
 
   const result = quote('breaker', days);
 
-  assert.equal(result.stderr, 'Hire is by the whole day: 0.5 is not a whole number of days. Give a whole number, such as 2.\n');
+  assert.equal(result.stderr, 'Hire is by the whole day: 0.50 is not a whole number of days. Give a whole number, such as 2.\n');
   assert.equal(result.stdout, '');
   assert.equal(result.status, 1);
 });
