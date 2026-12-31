@@ -4,11 +4,15 @@
 
 Tickets are in Linear, team OPT, project "Tool hire". Not GitHub issues.
 Claim a ticket by assigning it to yourself in Linear and setting it to In Progress.
+An agent working a ticket from the shared backlog claims it instead by pushing a
+commit called `Claim OPT-12` to the branch `agent/OPT-12`.
 
 ## Branches and commits
 
-- Branch names look like `feat/opt-12-short-name`.
+- Branch names look like `feat/opt-12-short-name`. An agent working a ticket
+  from the shared backlog uses `agent/OPT-12` instead.
 - Commit subjects start with the ticket id: `OPT-12 charge for late returns`.
+  The exception is an agent's claim commit, which is called `Claim OPT-12`.
 
 ## Tests
 
