@@ -20,7 +20,7 @@ export function daySheet(desk, today) {
   const line = (b) => `  ${b.ref}  ${toolByCode(b.tool).name}  (${b.customer})`;
   const lateLine = (b) => {
     const days = daysLate(b, today);
-    return `${line(b)}  ${days} ${days === 1 ? 'day' : 'days'} late`;
+    return `${line(b)}  (${days} ${days === 1 ? 'day' : 'days'} late)`;
   };
   const section = (title, list, show = line) => [title, ...(list.length ? list.map(show) : ['  none'])];
 

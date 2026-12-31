@@ -29,7 +29,7 @@ test('given a sander due on the 6th, when the day sheet is printed on the 9th, t
   // when
   const sheet = daySheet(desk, '2027-01-09');
   // then
-  assert.match(sheet, /Overdue\n {2}101 {2}Floor sander {2}\(M\. Ferris\) {2}3 days late$/m);
+  assert.match(sheet, /Overdue\n {2}101 {2}Floor sander {2}\(M\. Ferris\) {2}\(3 days late\)$/m);
 });
 
 test('given a sander due on the 6th, when the day sheet is printed on the 7th, then it is 1 day late under overdue', () => {
@@ -39,7 +39,7 @@ test('given a sander due on the 6th, when the day sheet is printed on the 7th, t
   // when
   const sheet = daySheet(desk, '2027-01-07');
   // then
-  assert.match(sheet, /Overdue\n {2}101 {2}Floor sander {2}\(M\. Ferris\) {2}1 day late$/m);
+  assert.match(sheet, /Overdue\n {2}101 {2}Floor sander {2}\(M\. Ferris\) {2}\(1 day late\)$/m);
 });
 
 test('given hires going out, due back and overdue, when the day sheet is printed, then only the overdue lines say how late', () => {
@@ -60,7 +60,7 @@ test('given hires going out, due back and overdue, when the day sheet is printed
       'Due back',
       '  102  Cement mixer  (R. Adeyemi)',
       'Overdue',
-      '  101  Floor sander  (M. Ferris)  3 days late',
+      '  101  Floor sander  (M. Ferris)  (3 days late)',
     ].join('\n'),
   );
 });
