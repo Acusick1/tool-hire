@@ -47,8 +47,14 @@ export function findBooking(desk, ref) {
 
 export function cancel(desk, ref, today) {
   const booking = findBooking(desk, ref);
+  if (booking.cancelledOn) throw new Error(`Booking ${ref} is already cancelled`);
+  if (booking.returnedOn) throw new Error(`Booking ${ref} is already returned`);
+  const daysToCollection = daysBetween(today, booking.from);
+  if (daysToCollection < 0) {
+    throw new Error(`Booking ${ref} was due for collection on ${booking.from}`);
+  }
   // Free before the collection day; one day's hire on it.
-  const fee = today === booking.from ? hireCharge(booking.dayRate, 1) : 0;
+  const fee = daysToCollection === 0 ? hireCharge(booking.dayRate, 1) : 0;
   booking.cancelledOn = today;
   return { ref, fee };
 }

@@ -3,6 +3,7 @@ import { daysBetween } from './dates.js';
 
 export function returnTool(desk, ref, returnedOn) {
   const booking = findBooking(desk, ref);
+  if (booking.cancelledOn) throw new Error(`Booking ${ref} was cancelled`);
   if (booking.returnedOn) throw new Error(`Booking ${ref} is already returned`);
   if (daysBetween(booking.from, returnedOn) < 0) {
     throw new Error('Cannot return a tool before it was collected');
@@ -23,7 +24,9 @@ export function returnTool(desk, ref, returnedOn) {
 }
 
 export function overdue(desk, today) {
-  return desk.bookings.filter((b) => !b.returnedOn && daysLate(b, today) > 0);
+  return desk.bookings.filter(
+    (b) => !b.returnedOn && !b.cancelledOn && daysLate(b, today) > 0,
+  );
 }
 
 /** Days past the due date on `day`. Back on the due date is not late. */

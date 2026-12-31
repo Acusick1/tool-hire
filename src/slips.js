@@ -16,7 +16,7 @@ export function collectionSlip(booking) {
 
 /** What the desk prints first thing: going out, due back, and still missing. */
 export function daySheet(desk, today) {
-  const open = desk.bookings.filter((b) => !b.returnedOn);
+  const open = desk.bookings.filter((b) => !b.returnedOn && !b.cancelledOn);
   const line = (b) => `  ${b.ref}  ${toolByCode(b.tool).name}  (${b.customer})`;
   const section = (title, list) => [title, ...(list.length ? list.map(line) : ['  none'])];
 
