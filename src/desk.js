@@ -10,7 +10,7 @@ if (command === 'list') {
     console.log(`${tool.code.padEnd(8)} ${tool.name.padEnd(18)} ${pounds(tool.dayRate)}/day  x${tool.stock}`);
   }
 } else if (command === 'quote' && days > 0 && !Number.isInteger(days)) {
-  console.error('Hire is by the whole day: give a whole number of days, such as 2.');
+  console.error(`Hire is by the whole day: ${daysArg} is not a whole number of days. Give a whole number, such as 2.`);
   process.exitCode = 1;
 } else if (command === 'quote' && days >= 1) {
   const tool = toolByCode(code);

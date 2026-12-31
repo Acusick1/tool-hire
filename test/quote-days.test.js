@@ -14,7 +14,7 @@ test('given a fraction of a day, when it is quoted, then the quote is refused an
 
   const result = quote('breaker', days);
 
-  assert.equal(result.stderr, 'Hire is by the whole day: give a whole number of days, such as 2.\n');
+  assert.equal(result.stderr, 'Hire is by the whole day: 1.5 is not a whole number of days. Give a whole number, such as 2.\n');
   assert.equal(result.stdout, '');
   assert.equal(result.status, 1);
 });
@@ -33,7 +33,7 @@ test('given less than one day, when it is quoted, then the quote is refused and 
 
   const result = quote('breaker', days);
 
-  assert.equal(result.stderr, 'Hire is by the whole day: give a whole number of days, such as 2.\n');
+  assert.equal(result.stderr, 'Hire is by the whole day: 0.5 is not a whole number of days. Give a whole number, such as 2.\n');
   assert.equal(result.stdout, '');
   assert.equal(result.status, 1);
 });
