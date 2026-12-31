@@ -9,7 +9,8 @@ export function createDesk() {
 // `from` is the collection day and `due` the day it has to be back.
 function outOn(desk, code, from, due) {
   return desk.bookings.filter(
-    (b) => b.tool === code && !b.returnedOn && b.from < due && from < b.due,
+    (b) =>
+      b.tool === code && !b.returnedOn && !b.cancelledOn && b.from < due && from < b.due,
   ).length;
 }
 
@@ -32,6 +33,7 @@ export function book(desk, { tool, customer, from, due }) {
     dayRate: item.dayRate,
     deposit: item.deposit,
     returnedOn: null,
+    cancelledOn: null,
   };
   desk.bookings.push(booking);
   return booking;
@@ -41,4 +43,12 @@ export function findBooking(desk, ref) {
   const booking = desk.bookings.find((b) => b.ref === ref);
   if (!booking) throw new Error(`No booking ${ref}`);
   return booking;
+}
+
+export function cancel(desk, ref, today) {
+  const booking = findBooking(desk, ref);
+  // Free before the collection day; one day's hire on it.
+  const fee = today === booking.from ? hireCharge(booking.dayRate, 1) : 0;
+  booking.cancelledOn = today;
+  return { ref, fee };
 }
