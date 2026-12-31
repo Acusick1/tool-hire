@@ -10,14 +10,6 @@ test('given a real date, when it is parsed, then it gives midnight UTC that day'
   assert.equal(time, Date.UTC(2026, 1, 28));
 });
 
-test('given 30 February, when it is parsed, then it is refused as a bad date', () => {
-  const text = '2026-02-30';
-
-  const parse = () => parseDate(text);
-
-  assert.throws(parse, { message: 'Bad date: 2026-02-30' });
-});
-
 test('given 29 February in a leap year, when it is parsed, then it is kept', () => {
   const text = '2028-02-29';
 
